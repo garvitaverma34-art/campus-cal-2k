@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Campus Cal 2K</title>
+
+  <meta name="claude:viewport-fit-sides" content="cover">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Quicksand:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="win">
+  <div class="bar">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span id="barTitle">C:\CAMPUS\EVENTS\2026-27.CAL</span>
+  </div>
+
+
+
+
+
+
+  <section id="studentGate" class="gate">
+    <div class="gate-card">
+      <div class="gate-kicker">WELCOME TO YOUR CAMPUS</div>
+      <h1>Campus Cal <span>2K26</span></h1>
+      <p class="gate-sub">Your campus, your events, your schedule — all in one place.</p>
+      <form id="studentLogin" class="formbox gate-form">
+        <h2>Student Login</h2>
+        <p class="formnote">Sign in to explore events, save activities and manage your campus planner.</p>
+        <div class="fgrid">
+          <div class="field wide"><label for="studentName">Full name</label><input id="studentName" required minlength="2" placeholder="e.g. Garvita Verma"></div>
+          <div class="field wide"><label for="studentEmail">College email</label><input id="studentEmail" type="email" required placeholder="student@college.edu"></div>
+          <div class="field"><label for="studentDept">Department</label><select id="studentDept" required><option value="">Choose department</option><option>CSE</option><option>IT</option><option>ECE</option><option>EE</option><option>Mechanical</option><option>Civil</option><option>Other</option></select></div>
+          <div class="field"><label for="studentYear">Year</label><select id="studentYear" required><option value="">Choose year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+        </div>
+        <button class="chip big gate-submit" type="submit" style="--c:#c6ff3d">Enter Campus Cal →</button>
+        <p class="formnote demo-note">Demo login: enter any valid details. This prototype stores your profile only in this browser; it does not verify college identity.</p>
+      </form>
+    </div>
+  </section>
+
+  <nav class="nav" aria-label="Pages" hidden>
+    <span class="student-pill" id="studentPill">STUDENT</span>\n    <button type="button" class="chip" data-view="home" style="--c:#ffffff">Calendar</button>
+    <button type="button" class="chip" data-view="planner" style="--c:#ffffff">My Planner<span class="badge" id="badge">0</span></button>
+    <button type="button" class="chip" data-view="submit" style="--c:#ffffff">Organizer Login</button>\n    <button type="button" class="chip logout" id="logoutBtn" style="--c:#ffd23f">Log out</button>
+  </nav>
+
+
+
+
+
+  <!-- PAGE 1: CALENDAR -->
+
+
+  <div id="view-home" hidden>
+    <header class="hero">
+      <div>
+        <h1>Campus Cal 2K</h1>
+        <p id="welcomeLine">Every fest, match, exam week and club night on campus, all in one place.</p>\n        <div class="welcome-stats"><span>DISCOVER EVENTS</span><span>SAVE TO PLANNER</span><span>NEVER MISS A DEADLINE</span></div>
+      </div>
+      <div class="lcd" aria-live="polite">
+        <small id="cd-label">NEXT EVENT IN</small>
+        <b id="cd-num">--</b>
+        <em id="cd-name">loading...</em>
+      </div>
+    </header>
+
+
+
+
+    <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+    <section class="controls" aria-label="Filters">
+      <div class="row" id="catRow"><span class="lbl">Type</span></div>
+      <div class="row" id="monRow"><span class="lbl">Month</span></div>
+    </section>
+
+
+
+    <main class="main">
+      <aside class="cal" aria-label="Month view">
+        <h2 id="calTitle"></h2>
+        <div class="grid" id="grid"></div>
+        <p class="legend">Colored days have events. Tap one to see only that day.</p>
+      </aside>
+      <section>
+        <div class="listhead">
+          <span id="count"></span>
+          <span id="dayNote"></span>
+          <button type="button" class="chip" id="resetBtn" style="--c:#ffd23f">Reset filters</button>
+        </div>
+        <div class="list" id="list"></div>
+      </section>
+    </main>
+  </div>
+
+
+
+
+  <!-- PAGE 2: MY PLANNER -->
+
+
+
+  <div id="view-planner" hidden>
+    <header class="pagehead">
+      <div>
+        <h1>My Planner</h1>
+        <p>Events you saved from the calendar, in date order. Saved picks stay in this browser.</p>
+      </div>
+      <div class="lcd" aria-live="polite">
+        <small>SAVED EVENTS</small>
+        <b id="pl-num">0</b>
+        <em id="pl-next">Nothing saved yet.</em>
+      </div>
+    </header>
+
+
+    <section class="panel">
+      <div class="btnrow">
+        <button type="button" class="chip" id="copyAll" style="--c:#7dffd8">Copy my schedule</button>
+        <button type="button" class="chip warn" id="clearAll">Clear planner</button>
+        <button type="button" class="chip" data-view="home" style="--c:#ffffff">Back to calendar</button>
+      </div>
+      <div class="list" id="plist"></div>
+    </section>
+  </div>
+
+
+
+
+  <!-- PAGE 3: SUBMIT AN EVENT -->
+
+
+
+  <div id="view-submit" hidden>
+    <header class="pagehead">
+      <div>
+        <h1>Organizer Access</h1>
+        <p>Event handling team members can sign in here to manage the campus calendar.</p>
+      </div>
+
+
+
+      <div class="lcd">
+        <small>ACCESS STATUS</small>
+        <b id="fs-num">LOCKED</b>
+        <em>Organizer sign-in required.</em>
+      </div>
+    </header>
+
+
+    <section class="panel">
+      <!-- Organizer login is shown first. JavaScript will unlock event management after demo sign-in. -->
+      <form class="formbox" id="organizerLogin" novalidate>
+        <div class="fgrid">
+          <div class="field wide">
+            <label for="organizerUser">Organizer username</label>
+            <input id="organizerUser" type="text" autocomplete="username" placeholder="Enter organizer username" required>
+          </div>
+          <div class="field wide">
+            <label for="organizerPass">Organizer password</label>
+            <input id="organizerPass" type="password" autocomplete="current-password" placeholder="Enter organizer password" required>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button type="submit" class="chip big" style="--c:#ff4fa3">Sign in</button>
+        </div>
+        <p class="formnote" style="margin-top:12px">Organizer access is a front-end demonstration for this WDL project, not secure authentication.</p>
+        <div class="err" id="loginError" role="alert"></div>
+      </form>
+
+      <form class="formbox" id="evForm" novalidate hidden>
+        <div class="fgrid">
+          <div class="field wide">
+            <label for="f-title">Event name</label>
+            <input id="f-title" type="text" maxlength="70" autocomplete="off" placeholder="Photography Walk">
+            <div class="err" id="e-title"></div>
+          </div>
+          <div class="field">
+            <label for="f-date">Date</label>
+            <input id="f-date" type="date">
+            <div class="err" id="e-date"></div>
+          </div>
+          <div class="field">
+            <label for="f-time">Start time</label>
+            <input id="f-time" type="time" value="16:00">
+            <div class="err" id="e-time"></div>
+          </div>
+
+
+
+          <div class="field">
+            <label for="f-venue">Venue</label>
+            <input id="f-venue" type="text" maxlength="60" autocomplete="off" placeholder="Library Lawn">
+            <div class="err" id="e-venue"></div>
+          </div>
+
+
+
+
+          
+          <div class="field">
+            <label for="f-cat">Type</label>
+            <select id="f-cat"></select>
+            <div class="err" id="e-cat"></div>
+          </div>
+          <div class="field wide">
+            <label for="f-desc">Notes (optional)</label>
+            <textarea id="f-desc" maxlength="200" placeholder="What should people bring or know?"></textarea>
+            <div class="err"></div>
+          </div>
+        </div>
+
+
+
+
+
+
+        <div class="btnrow">
+          <button type="submit" class="chip big" style="--c:#ff4fa3">Add to calendar</button>
+          <button type="button" class="chip big" id="fReset" style="--c:#ffffff">Clear form</button>
+        </div>
+        <p class="formnote" style="margin-top:12px">Your event is added to this page in your browser. It is not sent to the college office.</p>
+      </form>
+
+
+
+
+
+
+
+      <div class="donebox" id="doneBox" hidden>
+        <h2>Event added</h2>
+        <p id="doneText"></p>
+        <div class="btnrow">
+          <button type="button" class="chip big" id="seeIt" style="--c:#c6ff3d">See it on the calendar</button>
+          <button type="button" class="chip big" id="addAnother" style="--c:#ffffff">Add another</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+  <footer class="foot">Campus Cal 2K26 · Student demo portal · Profile, saved events and submitted events are stored in this browser.</footer>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
